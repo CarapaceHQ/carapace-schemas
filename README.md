@@ -1,5 +1,12 @@
 # carapace-schemas
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/carapace-logo-v2-reverse.png">
+    <img src="assets/carapace-logo-v2.png" alt="Carapace" width="380">
+  </picture>
+</p>
+
 Canonical schemas and field contracts for Carapace risk telemetry.
 
 Support Carapace on Patreon: <https://www.patreon.com/carapacehq>
@@ -28,7 +35,7 @@ The first shipped schema package now defines:
   - `prompt_injection_signal`
   - `tool_abuse_signal`
   - `policy_action`
-- an `agent_action_receipt` schema for durable action evidence
+- an `agent_action_receipt` schema for legacy action evidence
 - example fixtures for normal and suspicious cases
 - a fixture validation script using JSON Schema
 
@@ -36,11 +43,15 @@ The contract is aligned to the current `@carapacehq/express` event shape so down
 
 ## Package Usage
 
-Install the schema package:
+The candidate targets Node.js 24.x with npm 11.x. The package uses ESM and JSON import attributes; other Node/npm versions have not been validated for this candidate.
+
+After package publication, registry installation will use:
 
 ```bash
 npm install @carapacehq/schemas
 ```
+
+Registry installation is not the verified distribution route for the current pre-publication candidate. Use the [public source quick start](https://github.com/CarapaceHQ/carapace-playground#development) to run the current demo. Release checks separately verify all three packages from packed tarballs.
 
 Import the schema set or a specific exported schema:
 
@@ -92,6 +103,8 @@ npm pack --dry-run
 ```
 
 The schemas use JSON Schema draft 2020-12 and are designed for local-first validation in downstream repos.
+
+The existing receipt shape uses `type: "agent_action_receipt"`. Its optional `schemaVersion` is distinct from the future `carapace.receipt.v0.1` wire identifier. The current builder does not supply execution outcomes or host-confirmed policy application, and its default store is in memory; schema validation does not establish persistence, authenticated identity, or truth of an action claim.
 
 ## License
 
